@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # B.Sc./BCA Fresher Job Discovery Pipeline
 
 A bounded, defensive job-discovery prototype that pulls public listings from Greenhouse boards, Lever postings, and the Arbeitnow public API. It normalizes listings, rejects obvious mismatches and training traps, verifies application pages, deduplicates, validates the output contract, and exports JSON.
@@ -42,3 +43,6 @@ $env:PYTHONPATH = "src"
 python -m pytest
 ```
 
+=======
+# fresher-jobs-agent
+>>>>>>> 7d89f569f6183b5352301380ce148f1dc7284920
