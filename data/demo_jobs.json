@@ -1,0 +1,80 @@
+[
+  {
+    "job_title": "Junior Software Engineer",
+    "company_name": "NovaTech",
+    "location": "Bengaluru, India",
+    "experience_required": "Fresher",
+    "degree_eligibility": "B.Sc. / BCA",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-19",
+    "apply_url": "https://careers.google.com/jobs/",
+    "source_platform": "Demo",
+    "relevance_score": 92,
+    "reasoning": "Demo listing for dashboard presentation. B.Sc./BCA freshers are shown as eligible."
+  },
+  {
+    "job_title": "QA Analyst",
+    "company_name": "CloudSpark",
+    "location": "Pune, India",
+    "experience_required": "0-1 years",
+    "degree_eligibility": "Any Graduate",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-18",
+    "apply_url": "https://careers.microsoft.com/",
+    "source_platform": "Demo",
+    "relevance_score": 88,
+    "reasoning": "Demo listing for dashboard presentation. Entry-level QA and any graduate eligibility are highlighted."
+  },
+  {
+    "job_title": "Graduate Data Analyst",
+    "company_name": "InsightWorks",
+    "location": "Hyderabad, India",
+    "experience_required": "Fresher",
+    "degree_eligibility": "B.Sc. / BCA",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-17",
+    "apply_url": "https://amazon.jobs/",
+    "source_platform": "Demo",
+    "relevance_score": 86,
+    "reasoning": "Demo listing for dashboard presentation. The role demonstrates fresher and B.Sc./BCA filtering."
+  },
+  {
+    "job_title": "IT Support Associate",
+    "company_name": "BrightBridge",
+    "location": "Chennai, India",
+    "experience_required": "Fresher",
+    "degree_eligibility": "Any Graduate",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-16",
+    "apply_url": "https://www.tcs.com/careers",
+    "source_platform": "Demo",
+    "relevance_score": 84,
+    "reasoning": "Demo listing for dashboard presentation. Entry-level IT support and any graduate eligibility are highlighted."
+  },
+  {
+    "job_title": "Junior Technical Analyst",
+    "company_name": "Nexora Systems",
+    "location": "Noida, India",
+    "experience_required": "0-1 years",
+    "degree_eligibility": "B.Sc. / BCA",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-15",
+    "apply_url": "https://www.infosys.com/careers/",
+    "source_platform": "Demo",
+    "relevance_score": 82,
+    "reasoning": "Demo listing for dashboard presentation. The role demonstrates entry-level technical role matching."
+  },
+  {
+    "job_title": "Associate Software Developer",
+    "company_name": "PixelForge",
+    "location": "Mumbai, India",
+    "experience_required": "Fresher",
+    "degree_eligibility": "Any Graduate",
+    "employment_type": "Full-time",
+    "posted_date": "2026-12-14",
+    "apply_url": "https://www.accenture.com/in-en/careers",
+    "source_platform": "Demo",
+    "relevance_score": 80,
+    "reasoning": "Demo listing for dashboard presentation. The listing shows a junior software role for client demos."
+  }
+]

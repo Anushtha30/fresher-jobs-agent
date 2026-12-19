@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresher Jobs Intelligence</title>
+<style>
+  :root {
+    --ink: #172033; --muted: #6f7787; --line: #e8ebf1; --panel: #fff;
+    --brand: #5b5ce2; --brand-dark: #4547bd; --mint: #dff8ed; --green: #1f8f62;
+    --cream: #fff8e8; --orange: #be7a20; --page: #f5f7fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Inter, Segoe UI, system-ui, sans-serif; color: var(--ink); background: var(--page); }
+  .shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
+  aside { padding: 28px 20px; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.3px; }
+  .brandmark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7778ee, #4e50c8); box-shadow: 0 8px 18px #6667d533; }
+  .nav { display: grid; gap: 7px; margin-top: 38px; }
+  .nav-item { border: 0; background: transparent; color: var(--muted); text-align: left; padding: 11px 12px; border-radius: 9px; font-weight: 650; cursor: pointer; }
+  .nav-item.active { background: #efefff; color: var(--brand); }
+  .side-status { margin-top: auto; border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-size: 12px; color: var(--muted); }
+  .side-status strong { display: block; color: var(--ink); margin-bottom: 5px; }
+  main { min-width: 0; padding: 28px 34px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+  .eyebrow { color: var(--brand); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; }
+  h1 { margin: 5px 0 0; font-size: 29px; letter-spacing: -.8px; }
+  .run-button { border: 0; border-radius: 10px; padding: 12px 16px; background: var(--brand); color: #fff; font-weight: 750; cursor: pointer; box-shadow: 0 8px 20px #5b5ce22b; }
+  .run-button:hover { background: var(--brand-dark); }
+  .run-button:disabled { opacity: .65; cursor: wait; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+  .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 17px; }
+  .metric-label { color: var(--muted); font-size: 12px; font-weight: 700; }
+  .metric-value { margin-top: 8px; font-size: 26px; font-weight: 820; letter-spacing: -.5px; }
+  .metric-note { margin-top: 3px; color: var(--muted); font-size: 11px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 17px; border-bottom: 1px solid var(--line); }
+  .toolbar h2 { margin: 0; font-size: 15px; }
+  .filters { display: flex; gap: 8px; }
+  input, select { height: 38px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 0 11px; outline: none; }
+  input:focus, select:focus { border-color: #999aeb; box-shadow: 0 0 0 3px #5b5ce214; }
+  #q { width: 260px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { color: var(--muted); background: #fafbfc; font-size: 11px; text-transform: uppercase; letter-spacing: .55px; }
+  th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  td { font-size: 13px; }
+  tbody tr:hover { background: #fbfbff; }
+  .job-title { max-width: 220px; white-space: normal; font-weight: 750; }
+  .company { color: var(--muted); }
+  .score { display: inline-flex; min-width: 43px; justify-content: center; border-radius: 20px; padding: 5px 8px; background: var(--mint); color: var(--green); font-weight: 800; }
+  .score.mid { background: var(--cream); color: var(--orange); }
+  .platform { border-radius: 6px; border: 1px solid var(--line); padding: 4px 7px; color: var(--muted); font-size: 11px; }
+  .apply { border-radius: 8px; background: #f0f1ff; color: var(--brand); text-decoration: none; padding: 7px 10px; font-weight: 750; }
+  .job-details { min-width: 150px; white-space: normal; }
+  .job-details summary { color: var(--brand); cursor: pointer; font-weight: 700; }
+  .job-details div { min-width: 240px; max-width: 360px; white-space: normal; padding: 10px 0; color: var(--muted); }
+  .job-details p { margin: 4px 0 10px; }
+  .job-details .url-text { overflow-wrap: anywhere; }
+  .empty { text-align: center; padding: 70px 20px; color: var(--muted); }
+  .empty strong { display: block; color: var(--ink); margin-bottom: 7px; }
+  .toast { position: fixed; right: 24px; bottom: 24px; max-width: 380px; padding: 13px 15px; border-radius: 10px; background: var(--ink); color: #fff; box-shadow: 0 12px 35px #17203330; opacity: 0; transform: translateY(12px); transition: .25s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 74px minmax(0,1fr); } aside { padding: 22px 12px; align-items: center; }
+    .brand span:last-child, .nav-item span, .side-status span { display: none; } .nav-item { width: 50px; text-align: center; } .side-status { width: 50px; }
+    .metrics { grid-template-columns: repeat(2,1fr); } main { padding: 24px 20px; }
+  }
+  @media (max-width: 620px) { .shell { display: block; } aside { display: none; } main { padding: 18px 12px; }
+    .topbar { align-items: flex-end; } h1 { font-size: 23px; } .metrics { grid-template-columns: 1fr 1fr; }
+    #q { width: 180px; } .filters { width: 100%; } .toolbar { align-items: flex-start; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="brandmark">FJ</div><span>Fresher Jobs</span></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="nav-item active"><b>▦</b> <span>Discoveries</span></button>
+    <button class="nav-item"><b>◎</b> <span>Sources</span></button>
+    <button class="nav-item"><b>⌁</b> <span>Pipeline</span></button>
+  </nav>
+  <div class="side-status"><strong id="backendName">Backend ready</strong><span id="backendState">Local API · Port 8000</span></div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">Job intelligence</div><h1>Verified fresher opportunities</h1></div>
+    <button id="runButton" class="run-button">↻ Run pipeline</button>
+  </header>
+  <section class="metrics">
+    <article class="metric"><div class="metric-label">Verified jobs</div><div id="metricJobs" class="metric-value">0</div><div class="metric-note">Fresh matches</div></article>
+    <article class="metric"><div class="metric-label">Average score</div><div id="metricScore" class="metric-value">—</div><div class="metric-note">Relevance quality</div></article>
+    <article class="metric"><div class="metric-label">Sources</div><div id="metricSources" class="metric-value">3</div><div class="metric-note">Greenhouse · Lever · Arbeitnow</div></article>
+    <article class="metric"><div class="metric-label">Pipeline status</div><div id="metricStatus" class="metric-value">Ready</div><div class="metric-note" id="metricStatusNote">Waiting to run</div></article>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <h2>Job discoveries</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search title, company or location" aria-label="Filter jobs">
+        <select id="sourceFilter" aria-label="Filter by source"><option value="">All sources</option></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr>
+        <th>Score</th><th>Job title</th><th>Company</th><th>Location</th>
+        <th>Experience</th><th>Eligibility</th><th>Type</th><th>Posted</th>
+        <th>Source</th><th>Details</th><th>Apply</th>
+      </tr></thead><tbody id="body"></tbody></table>
+    </div>
+  </section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+let rows = [];
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+}
+
+function render() {
+  const query = document.getElementById("q").value.toLowerCase();
+  const source = document.getElementById("sourceFilter").value;
+  const shown = rows.filter(row => {
+    const matchesQuery = [row.job_title, row.company_name, row.location].join(" ").toLowerCase().includes(query);
+    const rowSources = String(row.source_platform || "").split(/,\s*/);
+    return matchesQuery && (!source || rowSources.includes(source));
+  }).sort((a,b) => (b.relevance_score || 0) - (a.relevance_score || 0));
+
+  document.getElementById("metricJobs").textContent = rows.length;
+  const average = rows.length ? Math.round(rows.reduce((sum,row) => sum + (row.relevance_score || 0), 0) / rows.length) : null;
+  document.getElementById("metricScore").textContent = average === null ? "—" : average + "/100";
+  const sources = [...new Set(rows.flatMap(row => String(row.source_platform || "").split(/,\s*/)).filter(Boolean))].sort();
+  document.getElementById("metricSources").textContent = sources.length;
+  document.querySelector("#metricSources + .metric-note").textContent =
+    sources.length ? sources.join(" · ") : "Greenhouse · Lever · Arbeitnow";
+
+  const body = document.getElementById("body");
+  if (!shown.length) {
+    body.innerHTML = `<tr><td class="empty" colspan="11"><strong>${rows.length ? "No jobs match your filters" : "No verified jobs yet"}</strong>${rows.length ? "Try a broader search." : "Run the pipeline to discover fresh listings. Only verified matching jobs are shown."}</td></tr>`;
+    return;
+  }
+  body.innerHTML = shown.map(row => {
+    let apply = "";
+    try {
+      const url = new URL(row.apply_url);
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        apply = `<a class="apply" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>`;
+      }
+    } catch {}
+    const score = Number(row.relevance_score) || 0;
+    const sources = String(row.source_platform || "").split(/,\s*/).filter(Boolean);
+    const details = `<details class="job-details"><summary>View details</summary><div>
+      <strong>Match reasoning</strong><p>${escapeHtml(row.reasoning || "No reasoning provided.")}</p>
+      <strong>Application URL</strong><p class="url-text">${escapeHtml(row.apply_url || "Not provided")}</p>
+    </div></details>`;
+    return `<tr>
+      <td><span class="score ${score < 70 ? "mid" : ""}">${score}</span></td>
+      <td class="job-title">${escapeHtml(row.job_title)}</td>
+      <td class="company">${escapeHtml(row.company_name)}</td>
+      <td>${escapeHtml(row.location)}</td>
+      <td>${escapeHtml(row.experience_required)}</td>
+      <td>${escapeHtml(row.degree_eligibility)}</td>
+      <td>${escapeHtml(row.employment_type)}</td>
+      <td>${escapeHtml(row.posted_date || "Not listed")}</td>
+      <td>${sources.map(item => `<span class="platform">${escapeHtml(item)}</span>`).join(" ")}</td>
+      <td>${details}</td>
+      <td>${apply}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function loadJobs() {
+  try {
+    rows = await (await fetch("/api/jobs")).json();
+  } catch {
+    rows = [];
+  }
+  const sources = [...new Set(rows.flatMap(row => String(row.source_platform || "").split(/,\s*/)).filter(Boolean))].sort();
+  const select = document.getElementById("sourceFilter");
+  const current = select.value;
+  select.innerHTML = '<option value="">All sources</option>' + sources.map(source => `<option>${escapeHtml(source)}</option>`).join("");
+  select.value = sources.includes(current) ? current : "";
+  render();
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+async function pollStatus() {
+  try {
+    const status = await (await fetch("/api/status")).json();
+    const running = status.status === "running";
+    document.getElementById("runButton").disabled = running;
+    document.getElementById("runButton").textContent = running ? "Running…" : "↻ Run pipeline";
+    document.getElementById("metricStatus").textContent = running ? "Running" : status.status === "error" ? "Error" : status.status === "complete" ? "Complete" : "Ready";
+    document.getElementById("metricStatusNote").textContent = status.message;
+    document.getElementById("backendName").textContent = status.status === "error" ? "Backend error" : running ? "Backend running" : "Backend ready";
+    document.getElementById("backendState").textContent = status.message;
+  } catch {
+    document.getElementById("backendName").textContent = "Backend offline";
+  }
+}
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("sourceFilter").addEventListener("change", render);
+document.getElementById("runButton").addEventListener("click", async () => {
+  const response = await fetch("/api/run", { method: "POST" });
+  if (!response.ok) {
+    showToast("Could not start the pipeline.");
+    return;
+  }
+  showToast("Pipeline started in the backend.");
+  pollStatus();
+});
+
+loadJobs();
+pollStatus();
+setInterval(async () => {
+  await pollStatus();
+  await loadJobs();
+}, 3000);
+</script>
+</body>
+</html>
