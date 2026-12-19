@@ -46,3 +46,40 @@ python -m pytest
 =======
 # fresher-jobs-agent
 >>>>>>> 7d89f569f6183b5352301380ce148f1dc7284920
+# Fresher Jobs Agent
+
+One-line description: an agent pipeline that finds, filters, deduplicates and
+verifies entry-level IT jobs in India for B.Sc./BCA freshers.
+
+## Pipeline flow
+discover -> clean -> prefilter -> parse (LLM) -> validate -> score -> dedupe -> verify -> export
+
+## Setup
+1. Clone the repo
+2. Create and activate a virtual environment
+3. `pip install -r requirements.txt`
+4. Copy `.env.example` to `.env` and add your API key
+
+## Run
+$env:PYTHONPATH = "src"
+python -m job_pipeline
+
+Output is written to `data/verified_jobs.json`.
+
+## Sources
+Which sources you used and why (public APIs, polite crawling, no login bypass).
+
+## Architecture and design decisions
+Why the LLM only extracts facts and code makes the decisions.
+
+## Resilience and hallucination mitigation
+Timeouts, retries with backoff, robots.txt, null over guessing, validation.
+
+## Results
+Funnel numbers from your real run (discovered -> filtered -> verified).
+
+## Scalability and cost
+Token estimate, latency, and what changes at 1,000+ listings per day.
+
+## Limitations and next steps
+Honest list of what you'd improve.
