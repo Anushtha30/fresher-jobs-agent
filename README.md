@@ -36,6 +36,8 @@ The selected endpoints are narrowly scoped public ATS board APIs and one public 
 
 At 1,000 daily listings, use a persistent queue and cache keyed by provider/source ID and description hash; only parse changed, pre-screened records. With a 1,500-token description limit and roughly 250 tokens of structured output, 1,000 model calls/day would be about 1.75M tokens/day; deterministic early rejection, batching where provider/model support permits, and parsing only changed listings lower this substantially. At 1 request/second, link verification alone is up to ~17 minutes serially; production deployment should use a small bounded concurrency pool with per-host limits and retry queues. Persist run/source metrics, decisions, and verification timestamps for auditability. No live sample dataset is committed because source availability and eligibility change; run the pipeline to obtain a timestamp-current verified feed.
 
+
+
 ## Test
 
 ```powershell
