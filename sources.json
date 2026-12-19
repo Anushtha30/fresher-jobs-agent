@@ -1,0 +1,12 @@
+{
+  "greenhouse": [
+    "stripe",
+    "coinbase",
+    "figma"
+  ],
+  "lever": [
+    "meesho"
+  ],
+  "arbeitnow": true
+}
+
